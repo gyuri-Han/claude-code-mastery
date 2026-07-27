@@ -1,0 +1,191 @@
+/* 스무스 스크롤 */
+html {
+  scroll-behavior: smooth;
+}
+
+/* 고정 헤더에 앵커가 가려지지 않도록 스크롤 여백 확보 */
+main section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+/* SNS 아이콘 */
+.sns-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b7280;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+.sns-icon:hover {
+  color: #2dd4bf;
+  transform: translateY(-2px);
+}
+.dark .sns-icon {
+  color: #9ca3af;
+}
+.dark .sns-icon:hover {
+  color: #5eead4;
+}
+
+/* 기술 스택 뱃지 */
+.skill-badge {
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(45, 212, 191, 0.2);
+  background-color: #f0fdfa;
+  color: #0f766e;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.skill-badge:hover {
+  transform: translateY(-2px);
+}
+.dark .skill-badge {
+  background-color: rgba(45, 212, 191, 0.1);
+  color: #5eead4;
+  border-color: rgba(45, 212, 191, 0.25);
+}
+
+/* 프로젝트 카드 */
+.project-card {
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid #e5e7eb;
+  background-color: #ffffff;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+  border-color: rgba(45, 212, 191, 0.4);
+}
+.dark .project-card {
+  background-color: #111214;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+.dark .project-card:hover {
+  box-shadow: 0 10px 30px -8px rgba(45, 212, 191, 0.2);
+  border-color: rgba(45, 212, 191, 0.4);
+}
+
+/* 프로젝트 기술 뱃지 */
+.tech-badge {
+  padding: 0.2rem 0.6rem;
+  border-radius: 9999px;
+  background-color: #f3f4f6;
+  color: #374151;
+  font-size: 0.75rem;
+}
+.dark .tech-badge {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #d1d5db;
+}
+
+/* 네비게이션 active 링크 */
+.nav-link.active {
+  color: #2dd4bf;
+  font-weight: 600;
+}
+
+/* ===== 히어로 장식 프레임 (</> 글리프) ===== */
+.hero-frame {
+  position: absolute;
+  top: -1.25rem;
+  left: -1.25rem;
+  width: 100%;
+  height: 100%;
+  border: 1.5px solid #2dd4bf;
+  border-radius: 0.5rem;
+  z-index: 0;
+}
+.hero-frame-glyph {
+  position: absolute;
+  bottom: -0.9rem;
+  right: -1.9rem;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.5rem;
+  background-color: #2dd4bf;
+  color: #0a0a0a;
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+}
+
+/* ===== 스킬 키워드 마퀴 스트립 ===== */
+.marquee-wrap {
+  overflow: hidden;
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  padding-block: 1rem;
+  background-color: #f8f9fa;
+  border-top: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
+}
+.dark .marquee-wrap {
+  background-color: #111214;
+  border-top-color: rgba(255, 255, 255, 0.1);
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.marquee-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-item {
+  flex-shrink: 0;
+  padding-inline: 1rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #6b7280;
+  white-space: nowrap;
+}
+.dark .marquee-item {
+  color: #9ca3af;
+}
+
+.marquee-sep {
+  flex-shrink: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #2dd4bf;
+}
+
+.marquee-wrap:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* 스크롤 등장 애니메이션 */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
